@@ -1,0 +1,24 @@
+{{- /* Homepage ("About"). Content lives in data/about.yml. */ -}}
+{{- $about := site.Data.about -}}
+{{- $page := . -}}
+{{- partial "academic/top.html" (dict "page" . "active" "about" "title" $about.name "description" $about.description) -}}
+<div class="about-intro">
+  <div class="biography">
+    {{ $page.RenderString (dict "display" "block") $about.bio }}
+  </div>
+  <div class="portrait">
+    {{- $img := imageConfig (printf "static/%s" $about.portrait) }}
+    <img src="{{ $about.portrait | relURL }}" id="profile_picture" alt="{{ $about.name }}" fetchpriority="high" width="{{ $img.Width }}" height="{{ $img.Height }}">
+  </div>
+</div>
+{{ range $about.sections }}
+<section class="home-section">
+  <h3{{ with .id }} id="{{ . }}"{{ end }}>{{ .title }}</h3>
+  <ul>
+    {{- range .items }}
+    <li>{{ $page.RenderString . }}</li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}
+{{ partial "academic/bottom.html" . -}}

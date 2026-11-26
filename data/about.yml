@@ -1,0 +1,68 @@
+# Content of the homepage ("About"), rendered by layouts/index.html.
+# Text fields accept Markdown. Keep list items quoted and on one line.
+
+name: "Sunny Sanyal"
+description: "PhD student at UT Austin working on understanding and improving language models through training recipes."
+portrait: "images/profile.jpg" # path inside static/
+
+# Footer links, shown on both pages. Leave a value empty to hide that link.
+social:
+  twitter: "SunnySanyal9" # handle
+  github: "sanyalsunny111" # username
+  linkedin: "" # profile id, as in linkedin.com/in/<id>
+  scholar: "https://scholar.google.co.uk/citations?user=xx9rrGMAAAAJ&hl=en&oi=ao"
+  email: "" # shown as "name (at) domain (dot) tld"
+
+bio: |
+  I am a PhD student at the University of Texas at Austin, advised by Prof. [Sujay Sanghavi](https://www.ece.utexas.edu/people/faculty/sujay-sanghavi) in the Department of Electrical and Computer Engineering. For my research, I work on simple things and simple things work for me. I am currently working on understanding and improving large models (particularly language models) through training recipes. Some of my recent works have been featured in [Ahead of AI](https://magazine.sebastianraschka.com/about) magazine, [Marktechpost](https://www.marktechpost.com/), and the [Interconnects](https://www.interconnects.ai/about) newsletters.
+
+  **Research interests:** Foundation models, Transformer++ architecture, efficient pre-training and knowledge distillation.
+
+  Before moving to Austin, I graduated with an M.Eng. degree in Information and Communication Engineering from Chongqing University of Posts and Telecommunications, Chongqing, China in 2019, and received a B.Tech degree in Electronics and Communication Engineering from the Maulana Abul Kalam Azad University of Technology (formerly West Bengal University of Technology), Kolkata, India. During my undergrad, I gloriously failed to scale up my startup, Tronix India, and later worked at an Indian multinational IT firm, TechMahindra.
+
+  I am a person who stutters; some info about stuttering is [here](https://www.chrisharshaw.com/stuttering/).
+
+  **I am currently on the job market, seeking both industry and postdoctoral positions.**
+
+sections:
+  - title: "Internships"
+    items:
+      - "Student Researcher, Foundation Research team at Google DeepMind (May–Aug 2025). Worked on two different projects on recurrence in language models: integrated recurrent states in Transformer blocks during test time, which improved performance without any additional training, and proposed a pre-training method based on iterative activation refinement."
+      - "Research Intern at Lightning AI (May–Aug 2024). Topic: efficient fine-tuning and continual training of LLMs."
+      - "Applied Science Intern at Amazon Science, Alexa (May–Aug 2022). Topic: vision-language pre-training and fine-tuning."
+
+  - title: "Selected Blogs & Open Source"
+    items:
+      - "Looped-GPT: Looping During Pre-training improves Generalization. [[Blog]](/posts/2026-01-15-post1-looped-gpt/) [[Code]](https://github.com/sanyalsunny111/Looped-GPT)"
+      - "Inheritune: A stagewise LLM training algorithm. [[Code]](https://github.com/sanyalsunny111/LLM-Inheritune)"
+      - "Curriculum Pretraining Enables 10-Digit Addition for a 296-Parameter GPT with 99% Accuracy. [[Blog]](/posts/2026-02-27-smallest-gpt-for-addition/)"
+
+  - title: "Selected Talks, Demos & Posters"
+    items:
+      - "In-person talk at Google DeepMind's LLM investigation series: [When Attention Collapses](https://drive.google.com/file/d/1CU7GwGI13M8ujo8Pwbka2muCKCtf6olJ/view?usp=sharing)."
+      - "Talk at [Prof. Tom Goldstein's group](https://www.cs.umd.edu/~tomg/) at UMD on [Inheritune: Training Smaller Yet More Attentive Language Models](https://docs.google.com/presentation/d/1RIdDTbIR14P9cH75w41AO5LIWlLeMx7ISpqjvjtpgis/edit?usp=sharing)."
+      - "Talk at [Lightning AI](https://lightning.ai/)'s NYC office on [Training Smaller and Efficient Language Models](https://docs.google.com/presentation/d/15p04v9EacNQcPEvUPJjnLrTM96d7JzoAS_yqW1U30pM/edit?usp=sharing)."
+      - "[[Recording]](https://youtu.be/e-xE28tsYow?si=ZP9bAR9vFMHjVCZG) Talk at [ML Collective](https://mlcollective.org/dlct/) on [Pre-training with a little less Data and Compute](https://docs.google.com/presentation/d/1pkVHmuofN79klT8uJ_l7w5Ncm4NblCk4CpvywsYYB4Y/edit?usp=sharing&resourcekey=0-F5e8ToKDozTBbxwKkFLegQ)."
+      - "[[Demo]](https://youtu.be/k1xHYtVs7J0) Demo at the [CVPR 2023 Art Gallery](https://cvpr2023.thecvf.com/Conferences/2023/CallForDemos) on Generative Masking and In-painting for Videos."
+      - "Poster at the [6G@UT](https://www.6gutforum.org/) symposium 2023 on Understanding the Effectiveness of Early Weight Averaging for Training LLMs."
+      - "In-person talk at the Austin Deep Learning community's main event on [Do Neural Networks Overthink?](https://www.meetup.com/Austin-Deep-Learning/events/283660232/)"
+
+  - title: "Academic Service"
+    items:
+      - "Organized [Broadening Research Collaborations in ML](https://sites.google.com/view/broadening-collaboration-in-ml/home), NeurIPS workshop 2022, New Orleans, US."
+      - "Member of the Student Board, Diversity, Equity and Inclusivity, Cockrell School of Engineering, UT Austin."
+      - "Reviewer: NeurIPS 2024, 2025; ICML 2025; COLM 2024."
+      - "Technical Program Committee: [EAI Fabulous 2019](http://fabulous-conf.org/), Bulgaria. Program Committee: [ACM/SIGAPP SAC 2019](https://www.sigapp.org/sac/sac2019/index.html), Cyprus. Publicity Co-Chair: [EAI UBICNET 2019](http://ubicnet.org/), India."
+      - "Reviewer: [IEEE Access](http://ieeeaccess.ieee.org/); IEEE VTC Fall 2019, USA; [IEEE ICC 2019](http://icc2019.ieee-icc.org/), China; [IEEE ICCCN 2019](http://www.icccn.org/icccn19/), Spain; [EAI INTERSOL 2019](http://interdisciplinarysolutions.org/), Egypt."
+
+  - title: "News"
+    id: "news"
+    items:
+      - "Awarded the Adaption Research Grant (inaugural cohort, 2026)."
+      - "[Upweighting Easy Samples in Fine-Tuning Mitigates Forgetting](https://arxiv.org/abs/2502.02797) selected as a Spotlight Poster at ICML 2025."
+      - "Summer 2025: Moved to SF to join Google DeepMind as a Student Researcher."
+      - "[Early weight averaging (LAWA)](https://openreview.net/forum?id=I2aJVWHA93) accepted at the COLM conference."
+      - "Summer 2024: Moved to NYC for the summer."
+      - "May 2024: Gave a talk at ML Collective's [Deep Learning: Classics and Trends](https://mlcollective.org/dlct/)."
+      - "Our work was featured in two newsletters."
+      - "Demo at the CVPR 2023 Art Gallery. [[Watch]](https://youtu.be/k1xHYtVs7J0)"

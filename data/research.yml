@@ -1,0 +1,86 @@
+# Content of the Research page, rendered by layouts/_default/research.html.
+# Text fields accept Markdown. Per paper:
+#   title, authors, venue, description   required
+#   highlight                            optional, shown in red after the venue
+#   image                                optional, path inside static/ (figure on the left)
+#   image_alt                            optional alt text for the figure
+#   links                                optional list of {name, url}
+
+description: "Research on language models: pre-training recipes, weight averaging, fine-tuning without forgetting, and recurrence."
+
+intro: "Here's my [Google Scholar](https://scholar.google.co.uk/citations?user=xx9rrGMAAAAJ&hl=en&oi=ao). Jump to [preprints](#preprints) or [selected publications](#publications)."
+
+outro: "I have also co-authored some papers in the field of wireless networks. You can find them on my [Google Scholar](https://scholar.google.co.uk/citations?user=xx9rrGMAAAAJ&hl=en&oi=ao)."
+
+groups:
+  - id: "preprints"
+    title: "Preprints"
+    papers:
+      - title: "Recirculation"
+        authors: "Michael C. Mozer, Shoaib Ahmed Siddiqui, Danny Sawyer, **Sunny Sanyal**, Rosanne Liu"
+        venue: "Preprint, 2026"
+        image: "images/research/recirculation.png"
+        image_alt: "Schematic of transformer activations across depth and input steps, without and with recirculation"
+        description: |
+          An inference-time architectural enhancement for off-the-shelf foundation models that systematically reduces perplexity and boosts accuracy across generation and reasoning tasks. Recirculation introduces a specific form of recurrence that allows the model to act as a dynamical system and track belief states. Work done at Google DeepMind during summer 2025.
+        links:
+          - { name: "ArXiv", url: "https://arxiv.org/abs/2608.17981" }
+          - { name: "TweetPrint", url: "https://x.com/mc_mozer/status/2090211279462117796?s=20" }
+
+  - id: "publications"
+    title: "Selected Publications"
+    papers:
+      - title: "Upweighting Easy Samples in Fine-Tuning Mitigates Forgetting"
+        authors: "**Sunny Sanyal**, Hayden Prairie, Rudrajit Das, Ali Kavis, Sujay Sanghavi"
+        venue: "ICML 2025"
+        highlight: "Spotlight"
+        image: "images/research/flow.png"
+        image_alt: "Histogram of the per-sequence sample weights used by FLOW"
+        description: |
+          Fine-tuning a pre-trained model on a downstream task often degrades its original capabilities. We propose FLOW, a sample weighting scheme for the fine-tuning data based solely on the pre-trained model's losses: we upweight the easy samples on which the pre-trained model's loss is low, and vice versa, to limit the drift from the pre-trained model. It needs no access to the data or recipe used to develop the pre-trained model. Selected as a Spotlight Poster at ICML 2025, placing it among the top 2.6% of all 12,107 submissions.
+        links:
+          - { name: "ArXiv", url: "https://arxiv.org/abs/2502.02797" }
+          - { name: "Code", url: "https://github.com/sanyalsunny111/FLOW_finetuning" }
+          - { name: "TweetPrint", url: "https://x.com/SunnySanyal9/status/1890466208262115802" }
+
+      - title: "When Attention Collapses: How Degenerate Layers in LLMs Enable Smaller, Stronger Models"
+        authors: "**Sunny Sanyal**, Ravid Shwartz-Ziv, Alexandros G. Dimakis, Sujay Sanghavi"
+        venue: "TMLR 2026"
+        image: "images/research/inheritune.png"
+        image_alt: "Inheritune: a smaller model is initialized with the first few layers of a larger reference model, then grown over rounds"
+        description: |
+          We uncover attention collapse: in many pre-trained decoder-style LLMs, the attention matrices in deeper layers degenerate, collapsing to near rank-one structures. Inheritune, the training recipe introduced in this work, builds smaller, stronger language models by inheriting the potent early layers of a larger pre-trained model and then progressively training and expanding it.
+
+          Inheritune has enabled startups and hobbyists to pre-train small language models with extremely limited compute. Notable examples include [Gumini](https://huggingface.co/GuminiResearch/Gumini-1B-Base-i1-GGUF) (multi-lingual) and [small LLaMA-3 variants](https://huggingface.co/prince-canuma/Llama-3-6B-v0.1), among others. The MAI tech [report](https://microsoft.ai/pdf/mai-thinking-1.pdf), 2026 (p. 22) acknowledges attention collapse, and ZyphraAI (an AI startup) uses our formulation of attention collapse in their tech [report](https://arxiv.org/abs/2606.24752) to audit their model's "lazy" attention heads. Featured in [Marktechpost](https://www.marktechpost.com/2024/04/21/inheritune-by-ut-austin-assists-efficient-language-model-training-leveraging-inheritance-and-reduced-data-for-comparable-performance/) and a [YouTube tutorial](https://youtu.be/6nYfl_iOKFM?list=PLDn_JsyofyfTH5_5V1MNb8UYKxMl6IMNy&t=291).
+        links:
+          - { name: "Paper", url: "https://openreview.net/forum?id=2zQn0bUoPf" }
+          - { name: "ArXiv", url: "https://arxiv.org/abs/2404.08634" }
+          - { name: "Code", url: "https://github.com/sanyalsunny111/LLM-Inheritune" }
+          - { name: "TweetPrint", url: "https://x.com/ziv_ravid/status/1844755154383311007" }
+
+      - title: "Early Weight Averaging meets High Learning Rates for LLM Pre-training"
+        authors: "**Sunny Sanyal**, Atula Tejaswi, Jean Kaddour, Abhishek Kumar, Sujay Sanghavi"
+        venue: "COLM 2024, also presented at the NeurIPS 2023 WANT workshop"
+        image: "images/research/lawa.png"
+        image_alt: "Validation loss curves comparing original training and LAWA at different learning rates"
+        description: |
+          Models trained with high learning rates observe higher gains from checkpoint averaging along the trajectory of a training run, and these gains are amplified when checkpoints are sampled with considerable spacing in training steps. Our recipe outperforms conventional training and popular checkpoint averaging baselines such as EMA and SWA.
+
+          Our weight averaging recipe has been adopted in the pre-training of Meta's [Muse Glimmer 30B](https://ai.meta.com/research/publications/muse-glimmer-30b-an-on-device-agentic-model/). This paper has also inspired follow-up efforts in LLM pre-training with weight averaging at companies such as [eBay](https://arxiv.org/abs/2406.12023) (LiLiuM model), [Bytedance](https://arxiv.org/abs/2505.12082), Alibaba (Ant Group: [Paper 1](https://arxiv.org/abs/2507.17634) and [Paper 2](https://arxiv.org/abs/2510.09295)), [Hugging Face](https://huggingface.co/papers/2405.18392) and others. Featured in three widely read newsletters: [Ahead of AI](https://magazine.sebastianraschka.com/p/research-papers-in-january-2024), [Interconnects](https://www.interconnects.ai/p/model-merging) and [DL Focus](https://cameronrwolfe.substack.com/p/model-merging).
+        links:
+          - { name: "Paper", url: "https://openreview.net/forum?id=I2aJVWHA93" }
+          - { name: "ArXiv", url: "https://arxiv.org/abs/2306.03241" }
+          - { name: "Code", url: "https://github.com/sanyalsunny111/Early_Weight_Avg" }
+
+      - title: "DataComp-LM: In search of the next generation of training sets for language models"
+        authors: "Jeffrey Li, Alex Fang, ..., **Sunny Sanyal**, et al."
+        venue: "NeurIPS 2024 Datasets and Benchmarks Track"
+        image: "images/research/dclm.png"
+        image_alt: "The DCLM workflow: select a scale, build a dataset, train a model, evaluate"
+        description: |
+          DCLM is a testbed for controlled dataset experiments with the goal of improving language models. It provides a standardized corpus of 240T tokens extracted from Common Crawl, effective pretraining recipes based on the OpenLM framework, and a broad suite of 53 downstream evaluations. Our work inspired Apple's [DCLM-7B](https://huggingface.co/apple/DCLM-7B) model.
+        links:
+          - { name: "ArXiv", url: "https://arxiv.org/abs/2406.11794" }
+          - { name: "Code", url: "https://github.com/mlfoundations/dclm" }
+          - { name: "TweetPrint", url: "https://x.com/Vaishaal/status/1803198064364232918" }
+          - { name: "Website", url: "https://www.datacomp.ai/dclm/" }

@@ -77,6 +77,11 @@ params:
 # Top menu
 menu:
   main:
+    # The site title in the blog header already links to the homepage (About).
+    - identifier: research
+      name: Research
+      url: /research/
+      weight: 5
     - identifier: posts
       name: Posts
       url: /posts/
